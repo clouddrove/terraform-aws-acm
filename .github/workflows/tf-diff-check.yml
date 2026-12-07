@@ -15,31 +15,28 @@ on:
 jobs:
   tf-checks-generate-certificate-dns-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/generate-certificate-dns/'
+      terraform_directory: './examples/generate-certificate-dns/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-generate-certificate-email-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/generate-certificate-email/'
+      terraform_directory: './examples/generate-certificate-email/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-import-certificate-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork == false
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/import-certificate/'
+      terraform_directory: './examples/import-certificate/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}  
+    secrets: inherit
