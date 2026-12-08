@@ -3,8 +3,10 @@
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | allow\_overwrite | Whether to allow overwrite of Route53 records | `bool` | `true` | no |
+| certificate\_authority\_arn | ARN of an ACM Private Certificate Authority (PCA) to issue a private certificate. | `string` | `null` | no |
 | certificate\_body | Path of certificate body. | `string` | `"~"` | no |
 | certificate\_chain | Path of certificate chain. | `string` | `""` | no |
+| certificate\_transparency\_logging\_preference | Specifies whether certificate details should be added to a certificate transparency log (ENABLED or DISABLED). | `string` | `"ENABLED"` | no |
 | domain\_name | A domain name for which the certificate should be issued. | `string` | `""` | no |
 | enable | Whether or not to enable the entire module or not. | `bool` | `true` | no |
 | enable\_aws\_certificate | Set to false to prevent the creation of a acm certificate. | `bool` | `true` | no |
